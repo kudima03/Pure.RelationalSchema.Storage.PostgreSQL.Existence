@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** updated `Pure.RelationalSchema.HashCodes` to 4.0.0, which changes `SchemaHash` values, so the looked-up PostgreSQL schema name changes: storage created with older versions is no longer found. Recompute persisted hashes and migrate existing storage to the new names (see `Pure.RelationalSchema.Storage.PostgreSQL.Migration`). Use a `Pure.RelationalSchema.Storage.PostgreSQL.Creation` built on the same `Pure.RelationalSchema.HashCodes` version.
+- Updated `Pure.Primitives.String.Operations` to 2.0.0, which brings in `Pure.Primitives` 4.1.0.
+
 ## [0.1.0-preview.0.2.0] - 2026-11-11
 
 ### Added
