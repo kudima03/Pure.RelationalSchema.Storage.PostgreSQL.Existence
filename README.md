@@ -33,7 +33,7 @@ The caller owns the `IDbConnection`: it must be opened before use, and this pack
 |------|------|-------------|
 | `PostgreSqlStoredSchemaExistence` | record | `IBool` that is `true` while the schema's PostgreSQL storage exists, checked on every read |
 
-`GetHashCode` and `ToString` throw `NotSupportedException`, as in the other `IBool` implementations of the Pure ecosystem. The query builder and the hashing helper are internal.
+`Equals`, `GetHashCode` and `ToString` throw `NotSupportedException`, as in the other `IBool` implementations of the Pure ecosystem. Compare the `BoolValue`s instead. The query builder and the hashing helper are internal.
 
 ## Naming convention
 

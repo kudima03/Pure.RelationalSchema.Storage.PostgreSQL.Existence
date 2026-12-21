@@ -282,6 +282,51 @@ public sealed record PostgreSqlStoredSchemaExistenceTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        ISchema schema = Model("ThrowsExceptionOnEquals");
+
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new PostgreSqlStoredSchemaExistence(schema, _fixture.Connection).Equals(
+                new PostgreSqlStoredSchemaExistence(schema, _fixture.Connection)
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithItself()
+    {
+        PostgreSqlStoredSchemaExistence existence = new PostgreSqlStoredSchemaExistence(
+            Model("ThrowsExceptionOnEqualsWithItself"),
+            _fixture.Connection
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => existence.Equals(existence));
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithNull()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new PostgreSqlStoredSchemaExistence(
+                Model("ThrowsExceptionOnEqualsWithNull"),
+                _fixture.Connection
+            ).Equals(null)
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new PostgreSqlStoredSchemaExistence(
+                Model("ThrowsExceptionOnEqualsWithAnotherType"),
+                _fixture.Connection
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

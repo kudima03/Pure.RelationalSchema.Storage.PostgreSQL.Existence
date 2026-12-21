@@ -64,6 +64,17 @@ public sealed record PostgreSqlStoredSchemaExistence : IBool
     /// <summary>
     /// Not supported: the value is read from the database.
     /// </summary>
+    /// <param name="other">Ignored.</param>
+    /// <returns>Never returns.</returns>
+    /// <exception cref="NotSupportedException">Always.</exception>
+    public bool Equals(PostgreSqlStoredSchemaExistence? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    /// <summary>
+    /// Not supported: the value is read from the database.
+    /// </summary>
     /// <returns>Never returns.</returns>
     /// <exception cref="NotSupportedException">Always.</exception>
     public override int GetHashCode()
