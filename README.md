@@ -33,7 +33,7 @@ The caller owns the `IDbConnection`: it must be opened before use, and this pack
 |------|------|-------------|
 | `PostgreSqlStoredSchemaExistence` | record | `IBool` that is `true` while the schema's PostgreSQL storage exists, checked on every read |
 
-`GetHashCode` and `ToString` throw `NotSupportedException`, as in the other `IBool` implementations of the Pure ecosystem. The query builder and the hashing helper are internal.
+`Equals`, `GetHashCode` and `ToString` throw `NotSupportedException`, as in the other `IBool` implementations of the Pure ecosystem. Compare the `BoolValue`s instead. The query builder and the hashing helper are internal.
 
 ## Naming convention
 
@@ -43,8 +43,8 @@ The hash covers the schema name, its tables, their columns and indexes, and its 
 
 ## Dependencies
 
-- [`Pure.RelationalSchema.HashCodes`](https://github.com/kudima03/Pure.RelationalSchema.HashCodes/tree/3.3.0) — `SchemaHash`, used to derive the PostgreSQL schema name; brings in the `ISchema` and primitive abstractions
-- [`Pure.Primitives.String.Operations`](https://github.com/kudima03/Pure.Primitives.String.Operations/tree/1.7.0) — string composition utilities used to build the SQL query; brings in `Pure.Primitives`
+- [`Pure.RelationalSchema.HashCodes`](https://github.com/kudima03/Pure.RelationalSchema.HashCodes/tree/4.0.0) — `SchemaHash`, used to derive the PostgreSQL schema name; brings in the `ISchema` and primitive abstractions
+- [`Pure.Primitives.String.Operations`](https://github.com/kudima03/Pure.Primitives.String.Operations/tree/2.0.0) — string composition utilities used to build the SQL query; brings in `Pure.Primitives`
 
 ## Target Frameworks
 
